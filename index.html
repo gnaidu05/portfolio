@@ -299,47 +299,49 @@
   .result .delta svg{width:15px;height:15px}
   .result .rd{color:var(--muted);font-size:14.5px;margin-top:16px;line-height:1.5;max-width:40ch;position:relative;z-index:1}
 
-  .proj-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-  @media(min-width:1040px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .proj{position:relative;display:grid;grid-template-columns:39% minmax(0,1fr);border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-  .proj:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
-  .proj-cover{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;padding:22px 18px 16px;background:var(--surface-2);background:color-mix(in srgb,var(--tint) 15%,var(--surface));cursor:zoom-in;font-size:13px;font-weight:600}
-  .proj-cover img{width:min(100%,184px);height:auto;box-shadow:0 5px 16px #06152c30;border-radius:5px}
-  .proj-cover span{display:flex;gap:6px;align-items:center}
-  .proj-cover:hover span,.proj-info:hover .proj-link{text-decoration:underline;text-underline-offset:3px}
-  .proj a:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
-  .proj-info{padding:24px;display:flex;flex-direction:column;justify-content:center}
-  .proj-cat{font-size:12px;color:var(--accent);font-weight:600}
-  .proj-name{font-family:var(--font-display);font-weight:600;font-size:1.45rem;line-height:1.16;margin-top:8px}
-  .proj-desc{color:var(--muted);font-size:15px;margin-top:12px;line-height:1.5}
-  .proj-link{display:inline-flex;align-items:center;gap:7px;padding-top:22px;font-size:14px;font-weight:600;color:var(--accent)}
-  .proj-link svg{width:15px;height:15px;transition:transform .22s var(--ease)}
-  .proj-info:hover .proj-link svg{transform:translate(2px,-2px)}
-  @media(max-width:559px){
-    .proj{grid-template-columns:minmax(0,1fr)}
-    .proj-cover{padding:18px 12px 14px}
-    .proj-cover img{width:min(76%,224px)}
-    .proj-info{padding:20px}
+  #built{--art-0:url("assets/projects/art-0.webp");--art-1:url("assets/projects/art-1.webp")}
+  #built{scroll-margin-top:66px}
+  #built .seclabel{margin-bottom:18px}
+  #built h2{font-size:clamp(1.85rem,4vw,2.7rem);margin-bottom:36px;text-wrap:balance}
+  .proj-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .proj{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+  .proj-art{display:block;position:relative;overflow:hidden;aspect-ratio:1.22;background:var(--surface-2);isolation:isolate}
+  .proj-art::before{content:"";display:block;position:absolute;width:100%;aspect-ratio:1;top:var(--focus,50%);left:0;transform:translateY(-50%);background:var(--sheet) var(--tile) / 202% 202% no-repeat;filter:url(#project-ink)}
+  .proj-main{padding:20px 20px 0;flex:1}
+  .proj h3{font-size:1.31rem;line-height:1.14;text-wrap:balance}
+  .proj-blurb{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:9px;text-wrap:pretty}
+  .proj-demo{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--accent);min-height:48px}
+  .proj .proj-demo{margin:8px 20px 9px}
+  .proj-demo:hover{text-decoration:underline;text-underline-offset:4px}
+  .proj-open{width:100%;display:block;border:0;cursor:zoom-in;position:relative;background:transparent}
+  .proj-open:focus-visible{outline-offset:-4px}
+  .proj-expand{width:32px;height:32px;position:absolute;right:12px;bottom:12px;display:grid;place-items:center;background:rgba(255,255,255,.94);border-radius:50%;color:#152245;box-shadow:0 2px 6px #10205d22}
+  .proj-open:hover .proj-expand{background:#2544f2;color:white}
+  @media(min-width:1040px) and (max-width:1179px){.proj-grid{gap:16px}.proj-main{padding:18px 16px 0}.proj .proj-demo{margin-inline:16px}}
+  @media(max-width:1039px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:619px){.proj-grid{grid-template-columns:1fr}.proj h3{font-size:1.45rem}.proj-blurb{font-size:16px}#built h2{margin-bottom:26px}}
+  @media(prefers-reduced-motion:no-preference){
+    .proj-open .proj-art::before{transition:transform .35s var(--ease)}
+    .proj-open:hover .proj-art::before{transform:translateY(-50%) scale(1.035)}
   }
-
-  /* Full posters keep their original aspect ratio. Direct links work without JS. */
-  html:has(#poster-viewer[open]){overflow:hidden}
-  #poster-viewer{margin:auto;border:0;padding:0;border-radius:12px;background:var(--surface);color:var(--ink);max-width:96vw;max-height:98vh;max-height:98dvh}
-  #poster-viewer::backdrop{background:rgba(5,10,20,.86)}
-  #poster-viewer img{width:100%;height:auto;max-height:calc(96vh - 56px);max-height:calc(96dvh - 56px);object-fit:contain}
-  #poster-viewer .poster-image{display:block;width:min(94vw,calc(54vh - 32px));width:min(94vw,calc(54dvh - 32px));margin:auto;cursor:zoom-in}
-  .poster-controls{display:flex;align-items:center;justify-content:space-between;padding:6px;gap:4px;min-width:min(276px,94vw)}
-  .poster-controls button{font:600 15px var(--font-body);border:0;cursor:pointer;background:none;color:inherit;border-radius:8px;min-width:44px;height:44px;padding:0 10px}
-  .poster-controls button:hover{background:var(--surface-2)}
-  .poster-controls output{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+  html:has(#project-preview[open]){overflow:hidden}
+  #project-preview{margin:auto;width:min(440px,94vw);max-width:94vw;max-height:94vh;max-height:94dvh;overflow:auto;background:var(--surface);border:none;border-radius:var(--r-lg);padding:0;color:var(--ink)}
+  #project-preview::backdrop{background:rgba(4,10,32,.75)}
+  #project-preview .proj-art{aspect-ratio:1.37}
+  .proj-controls{position:sticky;top:0;z-index:1;display:flex;gap:6px;background:var(--surface);padding:4px 10px}
+  .proj-controls button{display:grid;place-items:center;color:var(--ink);width:44px;height:44px;border-radius:10px;cursor:pointer;background:none;border:none}
+  .proj-controls button:last-child{margin-left:auto}
+  .proj-controls button:hover{background:var(--surface-2)}
+  .proj-details{padding:22px 24px 8px}
+  .proj-details h3{font-size:1.65rem;line-height:1.1}
+  .proj-details ul{list-style:none;margin:12px 0 0}
+  .proj-details li{line-height:1.4;padding:10px 0;font-size:15px;color:var(--muted)}
+  .proj-details li+li{border-top:1px solid var(--line)}
+  .proj-details strong{font-weight:600;color:var(--ink)}
 
   .grain{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:120px 120px}
   :root[data-theme="dark"] .grain{opacity:.06;mix-blend-mode:soft-light}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .grain{opacity:.06;mix-blend-mode:soft-light}}
-
-  .proj{transform-style:preserve-3d}
-  .proj::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;mix-blend-mode:soft-light;z-index:2}
-  .proj:hover::after{opacity:1}
 
   .ph .phlive{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ok);animation:beat 2.4s ease-out infinite}
   .dash{position:absolute;left:0;right:0;top:47px;bottom:0;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
@@ -686,125 +688,167 @@
   </section>
 
   <section id="built" class="sec-pad">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="project-ink" color-interpolation-filters="sRGB">
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues=".025 .065 .145 .29 .59 .88 .98"/>
+            <feFuncG type="table" tableValues=".055 .13 .25 .40 .68 .92 .99"/>
+            <feFuncB type="table" tableValues=".155 .46 .91 1 1 1 1"/>
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
     <div class="wrap">
       <p class="seclabel rise"><span class="bar-i"></span>Selected Projects</p>
-      <h2 class="rise" style="font-size:clamp(1.8rem,4vw,2.8rem);max-width:20ch">Projects built to solve practical problems, and a few built for fun.</h2>
-      <p class="rise" style="color:var(--muted);max-width:56ch;margin:14px 0 var(--space-5);font-size:16px">Selected products and tools I have defined, structured, tested and built, from hiring, assessment and learning to everyday planning and music.</p>
-
+      <h2 class="rise">Projects for work and play.</h2>
       <div class="proj-grid">
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#0743bf" href="assets/projects/west-zone-college-rankings.webp" aria-label="View West Zone College Rankings poster">
-            <img src="assets/projects/west-zone-college-rankings.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="West Zone College Rankings. Which colleges should we visit first? Rank 164 engineering colleges across Maharashtra, Gujarat and Goa. Compare up to four colleges at once. See how salaries, NIRF rank, NAAC grade, NBA accreditation and reputation add up. Track applications through to joining. See where candidates drop out by college and business unit.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="west-zone-college-rankings-demo.pdf" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">Campus hiring intelligence</div>
-            <h3 class="proj-name">West Zone College Rankings</h3>
-            <p class="proj-desc">I built this dashboard to help our campus hiring team decide which engineering colleges to prioritise. It ranks 164 colleges across Maharashtra, Gujarat and Goa, compares them side by side, and tracks hiring progress by college and business unit.</p>
-            <span class="proj-link">View demo (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View West Zone College Rankings details">
+            <span class="proj-art" aria-hidden="true" style="--focus:58%;--sheet:var(--art-0);--tile:0.5% 0.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>West Zone College Rankings</h3>
+            <p class="proj-blurb">Compare 164 colleges to prioritise campus hiring visits.</p>
+          </div>
+          <a class="proj-demo" href="west-zone-college-rankings-demo.pdf" target="_blank" rel="noopener noreferrer">View demo (PDF) <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>West Zone College Rankings</h3>
+              <ul><li><strong>Rank 164 engineering colleges</strong> across Maharashtra, Gujarat and Goa.</li><li><strong>Compare up to four colleges at once.</strong> See how salaries, NIRF rank, NAAC grade, NBA accreditation and reputation add up.</li><li><strong>Track applications through to joining.</strong> See where candidates drop out by college and business unit.</li></ul>
+            </div>
+          </template>
         </article>
-
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#b73a08" href="assets/projects/the-morning-bloom.webp" aria-label="View The Morning Bloom poster">
-            <img src="assets/projects/the-morning-bloom.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="The Morning Bloom. Catch up on AI, tech and hiring over coffee. Read a five-minute briefing. The site automatically curates news on AI, the IT industry and recruitment. Check the source of each story. Read the summary, then follow the link to the original report. Missed an edition? Catch up in the archive or subscribe to the free morning email.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="https://gnaidu05.github.io/bloom/" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">AI content automation</div>
-            <h3 class="proj-name">The Morning Bloom</h3>
-            <p class="proj-desc">A daily, auto-curated briefing on AI, tech, and the future of work — with date-verified sourcing across AI, IT, and Recruitment &amp; HR desks, plus an archive and subscribe.</p>
-            <span class="proj-link">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View The Morning Bloom details">
+            <span class="proj-art" aria-hidden="true" style="--focus:48%;--sheet:var(--art-0);--tile:99.5% 0.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>The Morning Bloom</h3>
+            <p class="proj-blurb">A five-minute daily briefing on AI, technology and hiring.</p>
+          </div>
+          <a class="proj-demo" href="https://gnaidu05.github.io/bloom/" target="_blank" rel="noopener noreferrer">Read today’s edition <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>The Morning Bloom</h3>
+              <ul><li><strong>Read a five-minute briefing.</strong> The site automatically curates news on AI, the IT industry and recruitment.</li><li><strong>Check the source of each story.</strong> Read the summary, then follow the link to the original report.</li><li><strong>Missed an edition?</strong> Catch up in the archive or subscribe to the free morning email.</li></ul>
+            </div>
+          </template>
         </article>
-
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#6e35a7" href="assets/projects/gyaan.webp" aria-label="View Gyaan poster">
-            <img src="assets/projects/gyaan.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Gyaan. Learn Claude through tasks you do at work. Choose your profession. Get examples from recruitment, finance, engineering and more. Practise with flashcards on writing prompts, organising projects and using Claude’s tools. Take scored quizzes and earn points and badges as you complete each module.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="https://gyaan-beige.vercel.app/" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">AI learning platform</div>
-            <h3 class="proj-name">Gyaan — Learn Claude</h3>
-            <p class="proj-desc">A gamified, open-source LMS that teaches Claude through flashcards and quizzes — personalized to your profession, from recruitment to finance.</p>
-            <span class="proj-link">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View Gyaan details">
+            <span class="proj-art" aria-hidden="true" style="--focus:54%;--sheet:var(--art-0);--tile:0.5% 99.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>Gyaan</h3>
+            <p class="proj-blurb">Learn Claude with flashcards and quizzes tailored to your job.</p>
+          </div>
+          <a class="proj-demo" href="https://gyaan-beige.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Gyaan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>Gyaan</h3>
+              <ul><li><strong>Choose your profession.</strong> Get examples from recruitment, finance, engineering and more.</li><li><strong>Practise with flashcards</strong> on writing prompts, organising projects and using Claude’s tools.</li><li><strong>Take scored quizzes</strong> and earn points and badges as you complete each module.</li></ul>
+            </div>
+          </template>
         </article>
-
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#d21e24" href="assets/projects/quizmode.webp" aria-label="View QuizMode poster">
-            <img src="assets/projects/quizmode.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="QuizMode. Turn a class or team meeting into a live quiz. Set the questions and timers. As host, you decide when to move to the next question. Share a six-digit PIN. Players join in any browser without downloading an app or signing up. Watch the leaderboard change. Quick, correct answers earn more points. A streak adds a bonus.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="https://gnaidu05.github.io/quizmode/" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">Assessment &amp; engagement</div>
-            <h3 class="proj-name">QuizMode</h3>
-            <p class="proj-desc">A live, PIN-based quiz app for classrooms and teams — drop a code and the whole room plays in real time.</p>
-            <span class="proj-link">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View QuizMode details">
+            <span class="proj-art" aria-hidden="true" style="--focus:48%;--sheet:var(--art-0);--tile:99.5% 99.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>QuizMode</h3>
+            <p class="proj-blurb">Host a live quiz. Players join from any browser with a six-digit PIN.</p>
+          </div>
+          <a class="proj-demo" href="https://gnaidu05.github.io/quizmode/" target="_blank" rel="noopener noreferrer">Try QuizMode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>QuizMode</h3>
+              <ul><li><strong>Set the questions and timers.</strong> As host, you decide when to move to the next question.</li><li><strong>Share a six-digit PIN.</strong> Players join in any browser without downloading an app or signing up.</li><li><strong>Watch the leaderboard change.</strong> Quick, correct answers earn more points. A streak adds a bonus.</li></ul>
+            </div>
+          </template>
         </article>
-
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#007061" href="assets/projects/kitaab.webp" aria-label="View Kitaab poster">
-            <img src="assets/projects/kitaab.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Kitaab. A meeting place for India’s authors and readers. Authors can list books in any language, set prices and announce readings or launches. Publishing partners can share quotes so authors can compare prices for distribution and book reviews. Readers can find their next book by language or genre and join live events with authors.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="https://gnaidu05.github.io/WWH/index.html" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">Product &amp; platform design</div>
-            <h3 class="proj-name">Kitaab</h3>
-            <p class="proj-desc">A full marketplace for India's book world — authors list titles in any language, partners post quotes, readers discover and buy. A multi-page platform, prototyped end-to-end with AI-assisted product development.</p>
-            <span class="proj-link">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View Kitaab details">
+            <span class="proj-art" aria-hidden="true" style="--focus:48%;--sheet:var(--art-1);--tile:0.5% 0.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>Kitaab</h3>
+            <p class="proj-blurb">A marketplace prototype connecting Indian authors, publishers and readers.</p>
+          </div>
+          <a class="proj-demo" href="https://gnaidu05.github.io/WWH/index.html" target="_blank" rel="noopener noreferrer">View prototype <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>Kitaab</h3>
+              <ul><li><strong>Authors can list books</strong> in any language, set prices and announce readings or launches.</li><li><strong>Publishing partners can share quotes</strong> so authors can compare prices for distribution and book reviews.</li><li><strong>Readers can find their next book</strong> by language or genre and join live events with authors.</li></ul>
+            </div>
+          </template>
         </article>
-
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#006ba7" href="assets/projects/campusroute.webp" aria-label="View CampusRoute poster">
-            <img src="assets/projects/campusroute.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="CampusRoute. Can one team cover several campus visits in one trip? Enter colleges and assessment dates. The planner groups nearby visits into tours that fit the team’s working hours. Compare road, rail and air travel. See how much time a shared tour saves compared with separate trips. Assign people to each tour. Share the itinerary with a view-only link so everyone can check the plan.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="https://campusroute-planner.higgsfield.app/" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">Campus hiring operations</div>
-            <h3 class="proj-name">CampusRoute</h3>
-            <p class="proj-desc">A travel planner for campus assessment teams. It groups college visits into shared tours by road, air and rail, assigns teams, and shows how much travel time the grouping saves.</p>
-            <span class="proj-link">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View CampusRoute details">
+            <span class="proj-art" aria-hidden="true" style="--focus:49%;--sheet:var(--art-1);--tile:99.5% 0.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>CampusRoute</h3>
+            <p class="proj-blurb">Group campus visits into shared trips and see how much travel time you save.</p>
+          </div>
+          <a class="proj-demo" href="https://campusroute-planner.higgsfield.app/" target="_blank" rel="noopener noreferrer">Plan a route <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>CampusRoute</h3>
+              <ul><li><strong>Enter colleges and assessment dates.</strong> The planner groups nearby visits into tours that fit the team’s working hours.</li><li><strong>Compare road, rail and air travel.</strong> See how much time a shared tour saves compared with separate trips.</li><li><strong>Assign people to each tour.</strong> Share the itinerary with a view-only link so everyone can check the plan.</li></ul>
+            </div>
+          </template>
         </article>
-
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#006851" href="assets/projects/planmint.webp" aria-label="View Planmint poster">
-            <img src="assets/projects/planmint.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Planmint. Keep meetings, tasks, habits and goals together. Type a plan in everyday words. Add a meeting with a line like “Team call tomorrow at 3 pm”. Switch between day, week and month or use the board to see what’s pending, in progress or done. Pick one task and start a timer. Work for 25 minutes and tick off each step as you go.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="https://planmint.vercel.app/#day" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">Productivity &amp; planning</div>
-            <h3 class="proj-name">Planmint</h3>
-            <p class="proj-desc">A planner that keeps meetings, tasks, habits and goals in one place. Type a plan in plain words, see it by day, week, month or board, and start a focus timer when it is time to work.</p>
-            <span class="proj-link">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View Planmint details">
+            <span class="proj-art" aria-hidden="true" style="--focus:49%;--sheet:var(--art-1);--tile:0.5% 99.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>Planmint</h3>
+            <p class="proj-blurb">Plan your day in plain language and start a focus timer for any task.</p>
+          </div>
+          <a class="proj-demo" href="https://planmint.vercel.app/#day" target="_blank" rel="noopener noreferrer">Try Planmint <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>Planmint</h3>
+              <ul><li><strong>Type a plan in everyday words.</strong> Add a meeting with a line like “Team call tomorrow at 3 pm”.</li><li><strong>Switch between day, week and month</strong> or use the board to see what’s pending, in progress or done.</li><li><strong>Pick one task and start a timer.</strong> Work for 25 minutes and tick off each step as you go.</li></ul>
+            </div>
+          </template>
         </article>
-
         <article class="proj rise">
-          <a class="proj-cover" style="--tint:#c10961" href="assets/projects/deckpulse.webp" aria-label="View DeckPulse poster">
-            <img src="assets/projects/deckpulse.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="DeckPulse. Mix two songs in your browser or let Auto DJ take over. Load a YouTube track on each deck. Sync the beats and move the crossfader to blend the tracks. Shape the sound as you mix. Adjust bass and treble, loop a section or add echo and reverb. Switch on Auto DJ. It picks the next song and blends it into the track that’s playing.">
-            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>View poster</span>
-          </a>
-          <a class="proj-info" href="https://deckpulse.vercel.app/" target="_blank" rel="noopener noreferrer">
-            <div class="proj-cat">Music &amp; interactive web app</div>
-            <h3 class="proj-name">DeckPulse</h3>
-            <p class="proj-desc">A DJ console that runs in the browser. Mix songs from YouTube on two decks with beat sync, EQ and effects, or let Auto DJ choose and blend the tracks for you.</p>
-            <span class="proj-link">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
-          </a>
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View DeckPulse details">
+            <span class="proj-art" aria-hidden="true" style="--focus:50%;--sheet:var(--art-1);--tile:99.5% 99.5%"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>DeckPulse</h3>
+            <p class="proj-blurb">Mix YouTube tracks on two decks or let Auto DJ handle the transitions.</p>
+          </div>
+          <a class="proj-demo" href="https://deckpulse.vercel.app/" target="_blank" rel="noopener noreferrer">Open the console <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>DeckPulse</h3>
+              <ul><li><strong>Load a YouTube track on each deck.</strong> Sync the beats and move the crossfader to blend the tracks.</li><li><strong>Shape the sound as you mix.</strong> Adjust bass and treble, loop a section or add echo and reverb.</li><li><strong>Switch on Auto DJ.</strong> It picks the next song and blends it into the track that’s playing.</li></ul>
+            </div>
+          </template>
         </article>
       </div>
     </div>
-    <dialog id="poster-viewer" aria-label="Project posters">
-      <div class="poster-controls">
-        <button type="button" aria-label="Previous poster" data-step="-1">←</button>
-        <output aria-live="polite"></output>
-        <button type="button" aria-label="Next poster" data-step="1">→</button>
-        <button type="button" autofocus>Close</button>
+    <dialog id="project-preview" aria-labelledby="project-title">
+      <div class="proj-controls">
+        <button type="button" aria-label="Previous project" data-step="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="Next project" data-step="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" aria-label="Close" class="proj-close" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
-      <a class="poster-image" target="_blank" rel="noopener" aria-label="Open full-size poster in a new tab"><img alt="" width="1080" height="1920"></a>
+      <div class="proj-content" aria-live="polite"></div>
     </dialog>
   </section>
 
@@ -1043,36 +1087,31 @@
 
 <script>
   (function(){
-    var viewer=document.getElementById('poster-viewer');
-    if(!viewer || !viewer.showModal)return;
-    var covers=document.querySelectorAll('#built .proj-cover');
-    var full=viewer.querySelector('.poster-image'), index=0;
-    function show(n){
-      index=(n+covers.length)%covers.length;
-      var cover=covers[index];
-      full.href=cover.href;
-      full.querySelector('img').src=cover.href;
-      full.querySelector('img').alt=cover.querySelector('img').alt;
-      viewer.querySelector('output').textContent=(index+1)+' / '+covers.length;
+    const viewer=document.getElementById('project-preview');
+    const cards=[...document.querySelectorAll('#built .proj')];
+    const body=viewer.querySelector('.proj-content');
+    let current=0;
+    function show(i){
+      current=(i+cards.length)%cards.length;
+      const card=cards[current];
+      const art=card.querySelector('.proj-art').cloneNode(true);
+      const details=card.querySelector('template').content.cloneNode(true);
+      details.querySelector('h3').id='project-title';
+      details.querySelector('.proj-details').append(card.querySelector('.proj-demo').cloneNode(true));
+      body.replaceChildren(art,details);
+      viewer.scrollTop=0;
     }
-    covers.forEach(function(cover,i){
-      cover.setAttribute('aria-haspopup','dialog');
-      cover.addEventListener('click',function(e){
-        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-        e.preventDefault();
-        show(i);
-        viewer.showModal();
-      });
+    cards.forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>{
+      show(i);
+      viewer.showModal();
+    }));
+    viewer.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>show(current+Number(btn.dataset.step))));
+    viewer.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft')show(current-1);
+      if(e.key==='ArrowRight')show(current+1);
     });
-    viewer.querySelectorAll('[data-step]').forEach(function(btn){
-      btn.addEventListener('click',function(){show(index+Number(btn.dataset.step))});
-    });
-    viewer.addEventListener('keydown',function(e){
-      if(e.key==='ArrowLeft')show(index-1);
-      if(e.key==='ArrowRight')show(index+1);
-    });
-    viewer.querySelector('button[autofocus]').addEventListener('click',function(){viewer.close()});
-    viewer.addEventListener('click',function(e){if(e.target===viewer)viewer.close()});
+    viewer.querySelector('.proj-close').addEventListener('click',()=>viewer.close());
+    viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
   })();
 
   (function(){var root=document.documentElement,btn=document.getElementById('themeBtn'),s=null;
@@ -1151,16 +1190,6 @@
   (function(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     if(matchMedia('(hover: none)').matches)return;
-    document.querySelectorAll('.proj').forEach(function(card){
-      card.addEventListener('mousemove',function(e){
-        var r=card.getBoundingClientRect();
-        var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
-        card.style.transform='perspective(820px) rotateX('+((0.5-py)*7).toFixed(2)+'deg) rotateY('+((px-0.5)*7).toFixed(2)+'deg) translateY(-6px)';
-        card.style.setProperty('--gx',(px*100).toFixed(1)+'%');
-        card.style.setProperty('--gy',(py*100).toFixed(1)+'%');
-      });
-      card.addEventListener('mouseleave',function(){card.style.transform=''});
-    });
     document.querySelectorAll('.btn.primary').forEach(function(b){
       b.addEventListener('mousemove',function(e){
         var r=b.getBoundingClientRect();
