@@ -299,14 +299,14 @@
   .result .delta svg{width:15px;height:15px}
   .result .rd{color:var(--muted);font-size:14.5px;margin-top:16px;line-height:1.5;max-width:40ch;position:relative;z-index:1}
 
-  #built{--art-0:url("assets/projects/art-0.webp");--art-1:url("assets/projects/art-1.webp")}
+  #built{--art-0:url("assets/projects/art-0.webp");--art-1:url("assets/projects/art-1.webp");--art-2:url("assets/projects/art-2.webp")}
   #built{scroll-margin-top:66px}
   #built .seclabel{margin-bottom:18px}
   #built h2{font-size:clamp(1.85rem,4vw,2.7rem);margin-bottom:36px;text-wrap:balance}
-  .proj-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
   .proj{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
   .proj-art{display:block;position:relative;overflow:hidden;aspect-ratio:1.22;background:var(--surface-2);isolation:isolate}
-  .proj-art::before{content:"";display:block;position:absolute;width:100%;aspect-ratio:1;top:var(--focus,50%);left:0;transform:translateY(-50%);background:var(--sheet) var(--tile) / 202% 202% no-repeat;filter:url(#project-ink)}
+  .proj-art::before{content:"";display:block;position:absolute;width:100%;aspect-ratio:1;top:var(--focus,50%);left:0;transform:translateY(-50%);background:var(--sheet) var(--tile) / var(--sheet-size,202% 202%) no-repeat;filter:url(#project-ink)}
   .proj-main{padding:20px 20px 0;flex:1}
   .proj h3{font-size:1.31rem;line-height:1.14;text-wrap:balance}
   .proj-blurb{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:9px;text-wrap:pretty}
@@ -317,8 +317,9 @@
   .proj-open:focus-visible{outline-offset:-4px}
   .proj-expand{width:32px;height:32px;position:absolute;right:12px;bottom:12px;display:grid;place-items:center;background:rgba(255,255,255,.94);border-radius:50%;color:#152245;box-shadow:0 2px 6px #10205d22}
   .proj-open:hover .proj-expand{background:#2544f2;color:white}
-  @media(min-width:1040px) and (max-width:1179px){.proj-grid{gap:16px}.proj-main{padding:18px 16px 0}.proj .proj-demo{margin-inline:16px}}
-  @media(max-width:1039px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:800px) and (max-width:1039px){.proj-grid{gap:16px}.proj-main{padding:18px 16px 0}.proj .proj-demo{margin-inline:16px}}
+  @media(max-width:799px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:620px) and (max-width:799px){.proj:last-child:nth-child(odd){grid-column:1/-1}.proj:last-child:nth-child(odd) .proj-art{aspect-ratio:2.2}.proj:last-child:nth-child(odd) .proj-art::before{top:77%}}
   @media(max-width:619px){.proj-grid{grid-template-columns:1fr}.proj h3{font-size:1.45rem}.proj-blurb{font-size:16px}#built h2{margin-bottom:26px}}
   @media(prefers-reduced-motion:no-preference){
     .proj-open .proj-art::before{transition:transform .35s var(--ease)}
@@ -837,6 +838,23 @@
             <div class="proj-details">
               <h3>DeckPulse</h3>
               <ul><li><strong>Load a YouTube track on each deck.</strong> Sync the beats and move the crossfader to blend the tracks.</li><li><strong>Shape the sound as you mix.</strong> Adjust bass and treble, loop a section or add echo and reverb.</li><li><strong>Switch on Auto DJ.</strong> It picks the next song and blends it into the track that’s playing.</li></ul>
+            </div>
+          </template>
+        </article>
+        <article class="proj rise">
+          <button type="button" class="proj-open" aria-haspopup="dialog" aria-label="View Platform One details">
+            <span class="proj-art" aria-hidden="true" style="--focus:49%;--sheet:var(--art-2);--tile:center;--sheet-size:cover"></span>
+            <span class="proj-expand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+          </button>
+          <div class="proj-main">
+            <h3>Platform One</h3>
+            <p class="proj-blurb">See when a train will reach your station, whether you’re riding it or meeting someone.</p>
+          </div>
+          <a class="proj-demo" href="https://pfone.vercel.app/" target="_blank" rel="noopener noreferrer">Track a train <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <template>
+            <div class="proj-details">
+              <h3>Platform One</h3>
+              <ul><li><strong>Compare scheduled and expected times.</strong> See how late a train is and when it should reach your station.</li><li><strong>Already on board?</strong> Use your phone’s location to see the next stop and how late you’re running.</li><li><strong>Find your coach.</strong> Check where it stands in the train before you walk down the platform.</li></ul>
             </div>
           </template>
         </article>
